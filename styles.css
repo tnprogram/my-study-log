@@ -1,16 +1,12 @@
 :root {
-  --paper: #fffdf7;
-  --ink: #2d2a26;
-  --muted: #76716b;
-  --line: #e5ddd0;
+  --paper: #f3f7f5;
+  --ink: #20332f;
+  --muted: #667873;
+  --line: #d7e3de;
   --panel: #ffffff;
-  --pink: #f47fa2;
-  --pink-dark: #cd4772;
-  --mint: #79c7b3;
-  --yellow: #ffd166;
-  --sky: #6aa9ff;
-  --lavender: #b28dff;
-  --shadow: 0 18px 50px rgba(63, 44, 29, 0.14);
+  --teal: #2b8a78;
+  --teal-dark: #216b5e;
+  --shadow: 0 18px 50px rgba(32, 65, 56, 0.1);
   font-family:
     "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, sans-serif;
 }
@@ -24,8 +20,8 @@ body {
   margin: 0;
   color: var(--ink);
   background:
-    linear-gradient(135deg, rgba(244, 127, 162, 0.16), transparent 34%),
-    linear-gradient(315deg, rgba(121, 199, 179, 0.18), transparent 38%),
+    linear-gradient(135deg, rgba(120, 183, 165, 0.18), transparent 34%),
+    linear-gradient(315deg, rgba(43, 138, 120, 0.1), transparent 38%),
     var(--paper);
 }
 
@@ -52,7 +48,7 @@ button {
 .editor-panel,
 .history-panel {
   min-width: 0;
-  border: 1px solid rgba(229, 221, 208, 0.9);
+  border: 1px solid rgba(215, 227, 222, 0.9);
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.88);
   box-shadow: var(--shadow);
@@ -88,7 +84,7 @@ button {
 
 .eyebrow {
   margin: 0 0 6px;
-  color: var(--pink-dark);
+  color: var(--teal-dark);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0;
@@ -118,7 +114,7 @@ h2 {
   min-height: 42px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: #fff8e7;
+  background: #edf5f1;
   color: var(--muted);
   font-size: 0.86rem;
   font-weight: 700;
@@ -133,19 +129,21 @@ h2 {
   font-size: 1.25rem;
 }
 
-.diary-form {
+.study-form {
   display: grid;
   gap: 13px;
 }
 
 .field-label,
-.mood-field legend {
+.understanding-field legend {
   color: var(--ink);
   font-size: 0.9rem;
   font-weight: 800;
 }
 
 input[type="date"],
+input[type="text"],
+input[type="number"],
 .search-box input,
 select,
 textarea {
@@ -162,6 +160,8 @@ textarea {
 }
 
 input[type="date"],
+input[type="text"],
+input[type="number"],
 .search-box input,
 select {
   min-height: 44px;
@@ -178,26 +178,26 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: var(--pink);
-  box-shadow: 0 0 0 4px rgba(244, 127, 162, 0.16);
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(43, 138, 120, 0.14);
   background: #fff;
 }
 
-.mood-field {
+.understanding-field {
   min-width: 0;
   margin: 4px 0 0;
   padding: 0;
   border: 0;
 }
 
-.mood-grid {
+.level-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
   margin-top: 10px;
 }
 
-.mood-option {
+.level-option {
   position: relative;
   display: grid;
   min-height: 86px;
@@ -218,27 +218,28 @@ textarea:focus {
     color 160ms ease;
 }
 
-.mood-option:hover {
+.level-option:hover {
   transform: translateY(-1px);
-  border-color: rgba(244, 127, 162, 0.6);
+  border-color: rgba(43, 138, 120, 0.6);
 }
 
-.mood-option input {
+.level-option input {
   position: absolute;
   inset: 0;
   opacity: 0;
   cursor: pointer;
 }
 
-.mood-option:has(input:checked) {
-  border-color: var(--pink);
-  background: #fff1f6;
-  color: var(--pink-dark);
-  box-shadow: 0 10px 22px rgba(244, 127, 162, 0.18);
+.level-option:has(input:checked) {
+  border-color: var(--teal);
+  background: #eaf5f0;
+  color: var(--teal-dark);
+  box-shadow: 0 10px 22px rgba(43, 138, 120, 0.14);
 }
 
-.mood-face {
-  font-size: 1.75rem;
+.level-score {
+  font-size: 1.35rem;
+  font-weight: 900;
   line-height: 1;
 }
 
@@ -272,14 +273,14 @@ textarea:focus {
 }
 
 .primary-button {
-  background: var(--pink);
+  background: var(--teal);
   color: white;
-  box-shadow: 0 12px 24px rgba(205, 71, 114, 0.22);
+  box-shadow: 0 12px 24px rgba(33, 107, 94, 0.2);
 }
 
 .primary-button:hover {
   transform: translateY(-1px);
-  box-shadow: 0 14px 28px rgba(205, 71, 114, 0.28);
+  box-shadow: 0 14px 28px rgba(33, 107, 94, 0.25);
 }
 
 .ghost-button,
@@ -291,7 +292,7 @@ textarea:focus {
 
 .ghost-button:hover,
 .entry-actions button:hover {
-  border-color: var(--pink);
+  border-color: var(--teal);
 }
 
 .summary-row {
@@ -306,7 +307,7 @@ textarea:focus {
   margin-bottom: 18px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: linear-gradient(135deg, #fff8e7, #fffefb);
+  background: linear-gradient(135deg, #edf5f1, #fffefb);
   padding: 16px;
 }
 
@@ -326,10 +327,10 @@ textarea:focus {
 .rhythm-chart {
   min-height: 180px;
   overflow: hidden;
-  border: 1px solid rgba(229, 221, 208, 0.86);
+  border: 1px solid rgba(215, 227, 222, 0.86);
   border-radius: 8px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 248, 231, 0.42)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(237, 245, 241, 0.48)),
     #fffefb;
 }
 
@@ -340,7 +341,7 @@ textarea:focus {
 }
 
 .rhythm-grid line {
-  stroke: rgba(118, 113, 107, 0.22);
+  stroke: rgba(102, 120, 115, 0.22);
   stroke-dasharray: 4 5;
   stroke-width: 1;
 }
@@ -355,17 +356,23 @@ textarea:focus {
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 5;
-  filter: drop-shadow(0 7px 10px rgba(205, 71, 114, 0.18));
+  filter: drop-shadow(0 7px 10px rgba(33, 107, 94, 0.16));
 }
 
 .rhythm-point circle {
   fill: #fffefb;
-  stroke: var(--pink);
+  stroke: var(--teal);
   stroke-width: 3;
 }
 
 .rhythm-point text {
   font-size: 14px;
+}
+
+.rhythm-point .rhythm-score {
+  fill: var(--teal-dark);
+  font-size: 12px;
+  font-weight: 900;
 }
 
 .rhythm-axis-label {
@@ -418,9 +425,9 @@ textarea:focus {
 .empty-state {
   display: grid;
   gap: 6px;
-  border: 1px dashed #dccfbd;
+  border: 1px dashed #bfd2ca;
   border-radius: 8px;
-  background: rgba(255, 248, 231, 0.62);
+  background: rgba(237, 245, 241, 0.72);
   padding: 20px;
   color: var(--muted);
 }
@@ -458,25 +465,31 @@ textarea:focus {
   font-weight: 900;
 }
 
-.mood-badge {
+.level-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-height: 32px;
   border-radius: 999px;
   padding: 0 10px;
-  background: #fff1f6;
-  color: var(--pink-dark);
+  background: #eaf5f0;
+  color: var(--teal-dark);
   font-size: 0.82rem;
   font-weight: 900;
 }
 
 .entry-note {
   margin: 0;
-  color: #413c36;
+  color: #334640;
   line-height: 1.7;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
+}
+
+.entry-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
 .entry-actions {
@@ -529,11 +542,11 @@ textarea:focus {
     align-self: flex-start;
   }
 
-  .mood-grid {
+  .level-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .mood-option {
+  .level-option {
     min-height: 76px;
   }
 
